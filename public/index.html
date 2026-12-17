@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlayerSMP Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+  <h1 id="name"></h1>
+  <p id="tagline"></p>
+  <div class="row" style="justify-content:center"><button id="ip"></button><a class="btn" id="discord" target="_blank" rel="noopener" hidden>Discord</a></div>
+</header>
+<main class="wrap"><div class="grid" id="ranks"></div></main>
+<dialog id="dlg">
+  <h2 class="pixel" id="dTitle" style="font-size:16px"></h2>
+  <p id="dNote" style="margin:16px 0"></p>
+  <label>Minecraft username<input id="user" maxlength="16"></label>
+  <div class="row"><button id="copy">Order copy karo</button><button class="gray" onclick="dlg.close()">Band karo</button></div>
+</dialog>
+<footer>SlayerSMP Mojang ya Microsoft se affiliated nahi hai.</footer>
+<div id="msg"></div>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const toast = t => { $("msg").textContent = t; setTimeout(() => $("msg").textContent = "", 2500); };
+const copy = t => navigator.clipboard.writeText(t).then(() => toast("Copy ho gaya!"), () => toast(t));
+fetch("/api/store").then(r => r.json()).then(d => {
+  document.title = d.name + " Store";
+  $("name").textContent = d.name;
+  $("tagline").textContent = d.tagline;
+  $("ip").textContent = "IP: " + d.ip;
+  $("ip").onclick = () => copy(d.ip);
+  if (/^https?:\/\//.test(d.discord)) { $("discord").href = d.discord; $("discord").hidden = false; }
+  d.ranks.forEach(r => {
+    const c = el("article", "", "card"); c.style.setProperty("--c", r.color);
+    if (r.popular) c.append(el("span", "POPULAR", "badge"));
+    const ul = el("ul"); r.perks.forEach(p => ul.append(el("li", p)));
+    const b = el("button", "Buy");
+    b.onclick = () => {
+      $("dTitle").textContent = `${r.name} - ${d.currency}${r.price}`;
+      $("dNote").textContent = d.buyNote;
+      $("copy").onclick = () => {
+        const u = $("user").value.trim();
+        if (!/^[A-Za-z0-9_.]{3,16}$/.test(u)) return alert("Sahi Minecraft username daalo");
+        const order = `SlayerSMP order | User: ${u} | Rank: ${r.name} | Price: ${d.currency}${r.price}`;
+        $("dNote").textContent = d.buyNote + " Order: " + order;
+        navigator.clipboard.writeText(order).catch(() => {});
+      };
+      $("dlg").showModal();
+    };
+    c.append(el("h3", r.name), el("div", d.currency + r.price, "price"), el("small", r.duration), ul, b);
+    $("ranks").append(c);
+  });
+});
+</script>
+</body>
+</html>

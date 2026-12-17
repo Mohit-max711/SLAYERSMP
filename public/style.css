@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600&display=swap");
+*{box-sizing:border-box;margin:0}
+body{background:#120f17;color:#eee9f2;font:16px/1.6 Rubik,system-ui,sans-serif;padding-bottom:40px}
+h1,h2,h3,.pixel{font-family:"Press Start 2P",monospace;line-height:1.5}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+header{text-align:center;padding:64px 16px 48px;background:linear-gradient(#3a1020,#120f17);border-top:14px solid #4c9a2a;box-shadow:inset 0 8px #6b4423}
+h1{font-size:clamp(26px,7vw,56px);color:#ff4d5e;text-shadow:5px 5px #000;margin-bottom:12px;overflow-wrap:anywhere}
+button,.btn{font:12px "Press Start 2P",monospace;background:#4c9a2a;color:#fff;border:0;padding:14px 16px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:inset -4px -4px #2d5e18,inset 4px 4px #7bc957}
+button:hover,.btn:hover{filter:brightness(1.15)}
+button.gray{background:#666;box-shadow:inset -4px -4px #444,inset 4px 4px #999}
+button.red{background:#b4303c;box-shadow:inset -4px -4px #721b24,inset 4px 4px #e0606c}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:36px}
+.card,.box{background:#201b29;border:4px solid #000;box-shadow:inset 0 0 0 3px #3b3349;padding:24px}
+.card{display:flex;flex-direction:column;gap:12px;border-top:10px solid var(--c);position:relative}
+.card h3{color:var(--c);font-size:18px;overflow-wrap:anywhere}
+.price{font-size:32px;font-weight:600}
+.card ul{list-style:none;padding:0;flex:1}
+.card li::before{content:"■ ";color:var(--c)}
+.badge{position:absolute;top:-20px;right:10px;background:#ffb627;color:#000;font:9px "Press Start 2P",monospace;padding:6px}
+dialog{background:#201b29;color:inherit;border:4px solid #ff4d5e;padding:28px;max-width:420px;margin:auto}
+dialog::backdrop{background:#000b}
+input,textarea{width:100%;background:#0d0b11;border:2px solid #4a415c;color:#fff;padding:10px;font:inherit}
+input[type=checkbox]{width:auto}
+input[type=color]{height:46px;padding:4px}
+label{display:block;font-size:14px;margin-top:10px}
+.box{margin-top:24px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;opacity:.6;font-size:13px;margin-top:48px;padding:0 16px}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#000;border:2px solid #ffb627;padding:10px 18px}
+#msg:empty{display:none}
+[hidden]{display:none!important}

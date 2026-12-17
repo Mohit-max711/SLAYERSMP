@@ -1,0 +1,61 @@
+{
+  "name": "SlayerSMP",
+  "tagline": "Rank lo, server par raaj karo.",
+  "ip": "play.slayersmp.example",
+  "discord": "",
+  "buyNote": "Rank kharidne ke liye Discord par ticket banao aur apna Minecraft username aur rank ka naam bhejo.",
+  "currency": "₹",
+  "ranks": [
+    {
+      "name": "VIP",
+      "price": 99,
+      "color": "#5ee04a",
+      "duration": "30 din",
+      "popular": false,
+      "perks": [
+        "[VIP] chat prefix",
+        "3 homes"
+      ]
+    },
+    {
+      "name": "MVP",
+      "price": 249,
+      "color": "#38d9e8",
+      "duration": "30 din",
+      "popular": true,
+      "perks": [
+        "VIP ke saare perks",
+        "6 homes",
+        "/feed command",
+        "/kit mvp"
+      ]
+    },
+    {
+      "name": "SLAYER",
+      "price": 499,
+      "color": "#ff4d5e",
+      "duration": "Lifetime",
+      "popular": false,
+      "perks": [
+        "MVP ke saare perks",
+        "10 homes",
+        "/fly lobby mein",
+        "/kit legend"
+      ]
+    },
+    {
+      "name": "LEGEND",
+      "price": 999,
+      "color": "#ffb627",
+      "duration": "Lifetime",
+      "popular": false,
+      "perks": [
+        "LEGEND ke saare perks",
+        "Unlimited homes",
+        "Custom nickname",
+        "Priority join",
+        "Creative"
+      ]
+    }
+  ]
+}

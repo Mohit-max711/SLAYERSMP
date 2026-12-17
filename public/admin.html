@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlayerSMP Admin</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="wrap" style="padding-top:32px">
+  <h2>Admin Portal</h2>
+  <form id="auth" class="box" hidden>
+    <p id="authText"></p>
+    <label>Password<input type="password" id="pass" required></label>
+    <div class="row"><button>Enter</button></div>
+  </form>
+  <div id="panel" hidden>
+    <div class="box" id="settings"></div>
+    <div id="list"></div>
+    <div class="row"><button id="add" class="gray">+ Naya rank</button><button id="save">Save karo</button><a class="btn" href="/" target="_blank">Store dekho</a><button id="logout" class="red">Logout</button></div>
+  </div>
+</main>
+<div id="msg"></div>
+<script>
+const $ = id => document.getElementById(id);
+const toast = t => { $("msg").textContent = t; setTimeout(() => $("msg").textContent = "", 3000); };
+const post = async (url, data) => {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+};
+let store, setup;
+function field(parent, obj, key, label, type = "text") {
+  const l = document.createElement("label"), i = document.createElement(type === "area" ? "textarea" : "input");
+  if (type !== "area") i.type = type;
+  if (type === "checkbox") { i.checked = obj[key]; l.append(i, " " + label); }
+  else { i.value = key === "perks" ? obj[key].join("\n") : obj[key]; if (type === "area") i.rows = 4; l.append(label, i); }
+  i.oninput = () => obj[key] = type === "checkbox" ? i.checked : key === "perks" ? i.value.split("\n") : i.value;
+  parent.append(l);
+}
+function button(parent, text, cls, fn) {
+  const b = document.createElement("button"); b.textContent = text; b.className = cls; b.onclick = fn; parent.append(b);
+}
+function draw() {
+  const s = $("settings"); s.textContent = "";
+  [["name","Server name"],["tagline","Tagline"],["ip","Server IP"],["discord","Discord invite link (https://...)"],["currency","Currency"]].forEach(([k,l]) => field(s, store, k, l));
+  field(s, store, "buyNote", "Buy karne ka tareeka", "area");
+  $("list").textContent = "";
+  store.ranks.forEach((r, i) => {
+    const b = document.createElement("div"); b.className = "box";
+    field(b, r, "name", "Rank name"); field(b, r, "price", "Price", "number"); field(b, r, "duration", "Duration");
+    field(b, r, "color", "Color", "color"); field(b, r, "perks", "Perks (har line mein ek)", "area"); field(b, r, "popular", "Popular badge", "checkbox");
+    const row = document.createElement("div"); row.className = "row";
+    button(row, "Upar", "gray", () => { if (i) { [store.ranks[i-1], store.ranks[i]] = [r, store.ranks[i-1]]; draw(); } });
+    button(row, "Delete", "red", () => { if (confirm("Delete karein?")) { store.ranks.splice(i, 1); draw(); } });
+    b.append(row); $("list").append(b);
+  });
+}
+async function init() {
+  const me = await (await fetch("/api/me")).json();
+  setup = me.setup;
+  $("auth").hidden = me.loggedIn; $("panel").hidden = !me.loggedIn;
+  $("authText").textContent = setup ? "Pehli baar: apna naya admin password banao (6+ characters)" : "Admin password daalo";
+  if (me.loggedIn) { store = await (await fetch("/api/store")).json(); draw(); }
+}
+$("auth").onsubmit = async e => {
+  e.preventDefault();
+  try { await post(setup ? "/api/setup" : "/api/login", { password: $("pass").value }); $("pass").value = ""; init(); }
+  catch (x) { toast(x.message); }
+};
+$("add").onclick = () => { store.ranks.push({ name: "NEW", price: 0, color: "#55ff55", duration: "30 din", popular: false, perks: [] }); draw(); };
+$("save").onclick = async () => { try { await post("/api/store", store); toast("Save ho gaya!"); } catch (x) { toast(x.message); } };
+$("logout").onclick = async () => { await post("/api/logout", {}); init(); };
+init();
+</script>
+</body>
+</html>
