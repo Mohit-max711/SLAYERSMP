@@ -9,7 +9,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(100px);opacity:.14;pointer-events:none;z-index:-1}
 .ambient-one{background:#6d28d9;top:12%;left:-180px}.ambient-two{background:#0891b2;right:-180px;top:48%}
 .hero{position:relative;text-align:center;padding:76px 18px 52px;border-bottom:1px solid #313455;background:linear-gradient(180deg,#15152b99,#090b16cc);overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent, #42e8ff08,transparent);background-size:200% 100%;animation:scan 8s linear infinite}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,#42e8ff08,transparent);background-size:200% 100%;animation:scan 8s linear infinite}
 .hero-inner{max-width:1000px;margin:auto;position:relative}
 .eyebrow,.section-kicker{font:9px/1.8 "Press Start 2P",monospace;letter-spacing:1px;color:var(--cyan)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid #42e8ff40;border-radius:100px;padding:9px 14px;background:#42e8ff0a}
