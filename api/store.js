@@ -1,11 +1,1 @@
-// Import the JSON statically so Vercel's function bundler includes it.
-const store = require("../data.json");
-
-module.exports = (req, res) => {
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-  res.setHeader("Cache-Control", "no-store");
-  return res.status(200).json(store);
-};
+const {list,put}=require("@vercel/blob");const fs=require("fs"),path=require("path"),crypto=require("crypto");const P="slayersmp/store.json";function auth(req){if(!process.env.SESSION_SECRET)return false;const v=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("slayersmp_admin="))?.slice(15);if(!v)return false;const [e,s]=v.split(".");if(!e||!s||+e<Date.now())return false;const h=crypto.createHmac("sha256",process.env.SESSION_SECRET).update(e).digest("hex");return Buffer.from(s).length===Buffer.from(h).length&&crypto.timingSafeEqual(Buffer.from(s),Buffer.from(h));}function clean(d){const s=(v,n=200)=>String(v??"").slice(0,n);if(!Array.isArray(d.ranks)||d.ranks.length>30)throw Error("Ranks missing/too many");return{name:s(d.name,40),tagline:s(d.tagline),ip:s(d.ip,80),discord:s(d.discord),buyNote:s(d.buyNote,600),currency:s(d.currency,5),ranks:d.ranks.map(r=>({name:s(r.name,30),price:Math.max(0,Math.min(1000000,Number(r.price)||0)),color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#55ff55",duration:s(r.duration,30),popular:!!r.popular,perks:(Array.isArray(r.perks)?r.perks:[]).map(p=>s(p,100).trim()).filter(Boolean).slice(0,30)}))};}module.exports=async(req,res)=>{res.setHeader("Cache-Control","no-store");try{if(req.method==="GET"){const {blobs}=await list({prefix:P});const b=blobs.find(x=>x.pathname===P);if(b){const r=await fetch(b.url,{cache:"no-store"});if(r.ok)return res.status(200).json(await r.json());}return res.status(200).json(JSON.parse(fs.readFileSync(path.join(process.cwd(),"data.json"),"utf8")));}if(req.method!=="PUT"){res.setHeader("Allow","GET, PUT");return res.status(405).json({error:"Method not allowed"});}if(!auth(req))return res.status(401).json({error:"Admin login required"});await put(P,JSON.stringify(clean(req.body)),{access:"public",contentType:"application/json",allowOverwrite:true,addRandomSuffix:false});return res.status(200).json({ok:true});}catch(e){return res.status(500).json({error:"Store backend failed",detail:process.env.NODE_ENV==="development"?e.message:undefined});}};
