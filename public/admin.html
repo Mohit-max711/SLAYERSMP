@@ -1,20 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SlayerSMP Admin</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <main class="wrap" style="padding-top:32px">
-    <h2>Admin Portal</h2>
-    <section class="box" style="max-width:650px;margin:28px auto">
-      <p style="color:var(--cyan);font-weight:700">Store API status: read-only mode</p>
-      <p style="margin-top:12px;color:var(--muted)">This storefront runs on Vercel's serverless platform. Editing and saving ranks requires a persistent database connection, which is not configured for this project yet. This page will not claim changes were saved when they were not.</p>
-      <p style="margin-top:12px">View the public store:</p>
-      <p style="margin-top:12px"><a class="btn" href="/" target="_blank" rel="noopener">Open Store</a></p>
-    </section>
-  </main>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlayerSMP • Admin</title><link rel="stylesheet" href="/style.css">
+<style>
+.admin{max-width:900px;margin:30px auto;padding:22px}.admin h1{font-size:clamp(18px,4vw,28px);margin-bottom:8px}.hint{color:var(--muted);margin:10px 0 20px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.field label{display:block;font-weight:600;margin-bottom:6px;color:var(--cyan)}.field input,.field textarea{width:100%;padding:12px;border:1px solid #39405b;border-radius:10px;background:#0b0e1a;color:#fff;font:inherit}.rank{border:1px solid #30364f;border-radius:14px;padding:16px;margin:14px 0}.rank h3{margin-bottom:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.notice{border:1px solid #e4a936;border-radius:10px;padding:12px;color:#ffd36a;margin:14px 0}
+</style></head>
+<body><main class="wrap admin">
+<a href="/" class="btn">← Store</a><h1>⚙️ SlayerSMP Admin Panel</h1>
+<p class="hint">Rank aur website ki details yahan edit karo.</p>
+<div class="notice">⚠️ Abhi changes sirf is browser mein draft save honge. Live store par publish karne ke liye secure database/API connection abhi configured nahi hai.</div>
+<section class="box">
+<div class="fields">
+<div class="field"><label>Store Name</label><input id="name"></div>
+<div class="field"><label>Tagline</label><input id="tagline"></div>
+<div class="field"><label>Server IP</label><input id="ip"></div>
+<div class="field"><label>Discord URL</label><input id="discord"></div>
+<div class="field" style="grid-column:1/-1"><label>Purchase Note</label><textarea id="buyNote" rows="3"></textarea></div>
+</div>
+<div id="ranks"></div>
+<div class="actions"><button class="btn" id="save" type="button">💾 Save Draft</button><button class="btn" id="reset" type="button">Reset Draft</button><a class="btn" href="/" target="_blank" rel="noopener">Preview Store</a></div>
+<p id="status" class="hint" role="status"></p>
+</section></main>
+<script>
+const ids=["name","tagline","ip","discord","buyNote"];let original;
+fetch("/api/store").then(r=>r.json()).then(data=>{original=data;fill(data);const draft=localStorage.getItem("slayersmp-admin-draft");if(draft){try{fill(JSON.parse(draft));$("status").textContent="Saved draft loaded from this browser."}catch{}}}).catch(()=>{$("status").textContent="Store data load nahi hua. Refresh try karo."});
+function $(id){return document.getElementById(id)}
+function fill(d){ids.forEach(k=>$(k).value=d[k]||"");$("ranks").replaceChildren();(d.ranks||[]).forEach((r,i)=>{const section=document.createElement("section");section.className="rank";const h=document.createElement("h3");h.textContent="Rank "+(i+1)+" • "+r.name;section.append(h);const grid=document.createElement("div");grid.className="fields";[["name","Rank Name",r.name],["price","Price (₹)",r.price],["duration","Duration",r.duration],["color","Color HEX",r.color],["perks","Perks (one per line)",(r.perks||[]).join("\n")]].forEach(([key,label,value])=>{const wrap=document.createElement("div");wrap.className="field";const lab=document.createElement("label");lab.textContent=label;const input=key==="perks"?document.createElement("textarea"):document.createElement("input");input.value=value??"";input.dataset.rank=i;input.dataset.key=key;if(key==="perks")input.rows=4;if(key==="price")input.type="number";wrap.append(lab,input);grid.append(wrap)});section.append(grid);$("ranks").append(section)})}
+$("save").onclick=()=>{if(!original)return;const draft={};ids.forEach(k=>draft[k]=$(k).value);draft.ranks=original.ranks.map((r,i)=>{const updated={...r};document.querySelectorAll("[data-rank='"+i+"']").forEach(input=>{const k=input.dataset.key;updated[k]=k==="price"?Number(input.value):k==="perks"?input.value.split("\n").map(s=>s.trim()).filter(Boolean):input.value});return updated});localStorage.setItem("slayersmp-admin-draft",JSON.stringify(draft));$("status").textContent="Draft browser mein save ho gaya — live website publish nahi hua."};
+$("reset").onclick=()=>{localStorage.removeItem("slayersmp-admin-draft");if(original)fill(original);$("status").textContent="Draft reset."};
+</script></body></html>
