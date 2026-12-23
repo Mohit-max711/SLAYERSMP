@@ -108,3 +108,5 @@ body{background-image:radial-gradient(ellipse at 12% 18%,#7c3aed12 0,transparent
 @keyframes toastPop{from{opacity:0;transform:translate(-50%,12px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(hover:none){.card:hover{transform:none}.card:hover .rank-icon{transform:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero h1,.hero-title{animation:none}}
+
+.payment-box{margin:16px 0;padding:16px;text-align:center;background:#fff8e7;border:1px solid #f5ca73;border-radius:12px;color:#17120a}.payment-heading{font:10px "Press Start 2P",monospace;color:#875700;margin-bottom:10px}.payment-box img{display:block;width:min(100%,260px);aspect-ratio:1;margin:0 auto 10px;background:white;border-radius:6px}.payment-amount{font-weight:700;font-size:20px;color:#17120a}.payment-upi{font-size:12px;color:#51401e;margin:3px 0 8px}.payment-hint{font-size:11px;line-height:1.5;color:#51401e}
