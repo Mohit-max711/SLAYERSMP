@@ -44,6 +44,7 @@
     <p class="section-kicker">RANK SELECTED</p>
     <h2 class="dialog-title" id="dTitle"></h2>
     <p id="dNote" class="dialog-note"></p>
+<section id="paymentBox" class="payment-box" hidden><p class="payment-heading">SCAN & PAY</p><img id="paymentQr" alt="UPI payment QR code"><p id="paymentAmount" class="payment-amount"></p><p class="payment-upi">UPI: 8742926469@fam</p><p class="payment-hint">QR mein selected rank ki exact amount set hai. Payment complete karne se pehle amount aur receiver name verify karein.</p></section>
     <label class="username-label" for="user">Minecraft username</label>
     <input id="user" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your in-game name">
     <p class="input-hint">3–16 characters • letters, numbers, _ and .</p>
@@ -96,6 +97,10 @@ fetch("/api/store").then(r => { if (!r.ok) throw new Error("Store could not load
         try { await navigator.clipboard.writeText(order); toast("Order details copied! Follow the purchase instructions above."); }
         catch { $("dNote").textContent = d.buyNote + " Order details: " + order; toast("Clipboard unavailable — order details shown in dialog."); }
       };
+      const upi = "upi://pay?pa=" + encodeURIComponent("8742926469@fam") + "&pn=" + encodeURIComponent("Mohit Ahirwar") + "&am=" + encodeURIComponent(Number(r.price).toFixed(2)) + "&cu=INR&tn=" + encodeURIComponent("SlayerSMP " + r.name + " rank");
+      $("paymentQr").src = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data=" + encodeURIComponent(upi);
+      $("paymentAmount").textContent = "Pay " + d.currency + Number(r.price).toFixed(0) + " • " + r.name;
+      $("paymentBox").hidden = false;
       dialog.showModal();
       $("user").focus();
     };
