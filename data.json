@@ -1,14 +1,14 @@
 {
   "name": "SlayerSMP",
   "tagline": "Rank lo, server par raaj karo.",
-  "ip": "play.slayersmp.example",
+  "ip": "entityslayer.joinmc.world",
   "discord": "",
   "buyNote": "Rank kharidne ke liye Discord par ticket banao aur apna Minecraft username aur rank ka naam bhejo.",
   "currency": "₹",
   "ranks": [
     {
       "name": "VIP",
-      "price": 99,
+      "price": 29,
       "color": "#5ee04a",
       "duration": "30 din",
       "popular": false,
@@ -19,7 +19,7 @@
     },
     {
       "name": "MVP",
-      "price": 249,
+      "price": 79,
       "color": "#38d9e8",
       "duration": "30 din",
       "popular": true,
@@ -32,7 +32,7 @@
     },
     {
       "name": "SLAYER",
-      "price": 499,
+      "price": 149,
       "color": "#ff4d5e",
       "duration": "Lifetime",
       "popular": false,
@@ -45,7 +45,7 @@
     },
     {
       "name": "LEGEND",
-      "price": 999,
+      "price": 299,
       "color": "#ffb627",
       "duration": "Lifetime",
       "popular": false,
